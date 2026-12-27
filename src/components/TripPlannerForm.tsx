@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, Send, Loader2, Sparkles } from "lucide-react";
+import { CheckCircle2, Send, Loader2, Sparkles, Mail } from "lucide-react";
+import { COMPANY_INFO } from "@/data/sri-lanka-data";
 
 const INTEREST_OPTIONS = [
   "Ancient Culture & Sigiriya",
@@ -42,6 +43,7 @@ export default function TripPlannerForm({
   const [confirmation, setConfirmation] = useState<{
     referenceId: string;
     message: string;
+    mailtoHref: string;
   } | null>(null);
 
   const toggleInterest = (item: string) => {
@@ -53,46 +55,54 @@ export default function TripPlannerForm({
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError("");
-    setSubmitting(true);
 
-    try {
-      const res = await fetch("/api/inquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName,
-          email,
-          phone,
-          country,
-          travelDate,
-          duration,
-          travelers,
-          hotelTier,
-          interests,
-          tourPackage: defaultTour || "Tailor-Made Sri Lanka Journey",
-          notes,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || "Unable to submit your inquiry right now.");
-      }
-      setConfirmation({
-        referenceId: data.referenceId,
-        message: data.message,
-      });
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Something went wrong. Please try again."
-      );
-    } finally {
-      setSubmitting(false);
+    const cleanName = fullName.trim();
+    const cleanEmail = email.trim();
+    if (!cleanName || !cleanEmail || !cleanEmail.includes("@")) {
+      setError("Please provide your full name and a valid email address.");
+      return;
     }
+
+    setSubmitting(true);
+    await new Promise((resolve) => setTimeout(resolve, 350));
+
+    const randomCode = Math.floor(1000 + Math.random() * 9000);
+    const referenceId = `CT-${new Date().getFullYear()}-${randomCode}`;
+    const packageName = defaultTour || "Tailor-Made Sri Lanka Journey";
+
+    const subject = encodeURIComponent(
+      `CalloTravel Inquiry [${referenceId}] - ${packageName}`
+    );
+    const body = encodeURIComponent(
+      [
+        `Reference ID: ${referenceId}`,
+        `Package: ${packageName}`,
+        `Name: ${cleanName}`,
+        `Email: ${cleanEmail}`,
+        phone ? `Phone / WhatsApp: ${phone}` : null,
+        country ? `Country: ${country}` : null,
+        travelDate ? `Preferred Arrival: ${travelDate}` : null,
+        `Duration: ${duration}`,
+        `Travelers: ${travelers}`,
+        `Preferred Stay: ${hotelTier}`,
+        interests.length ? `Interests: ${interests.join(", ")}` : null,
+        notes ? `\nNotes:\n${notes}` : null,
+      ]
+        .filter(Boolean)
+        .join("\n")
+    );
+
+    setConfirmation({
+      referenceId,
+      message: `Thank you, ${cleanName}! Your Sri Lanka trip brief is ready for our travel specialists at ${COMPANY_INFO.legalName} (${COMPANY_INFO.addressLine1}, Colombo 06). We respond to inquiries at ${cleanEmail} within 12 hours.`,
+      mailtoHref: `mailto:${COMPANY_INFO.email}?subject=${subject}&body=${body}`,
+    });
+    setSubmitting(false);
   };
 
   if (confirmation) {
     return (
-      <div className="bg-[#EDF2FC] border border-[#1A459D]/25 rounded-2xl p-8 text-center space-y-4">
+      <div className="bg-[#EDF2FC] border border-[#1A459D]/25 rounded-2xl p-7 text-center space-y-4">
         <div className="w-14 h-14 rounded-full bg-[#1A459D] text-white flex items-center justify-center mx-auto shadow-md">
           <CheckCircle2 className="w-8 h-8" />
         </div>
@@ -110,7 +120,14 @@ export default function TripPlannerForm({
             {confirmation.referenceId}
           </span>
         </div>
-        <div>
+        <div className="pt-1 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            href={confirmation.mailtoHref}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#DE1F30] hover:bg-[#BC1625] text-white text-xs sm:text-sm font-bold transition-colors"
+          >
+            <Mail className="w-4 h-4" />
+            <span>Send Copy via Email</span>
+          </a>
           <button
             type="button"
             onClick={() => {
@@ -120,9 +137,9 @@ export default function TripPlannerForm({
               setPhone("");
               setNotes("");
             }}
-            className="mt-2 text-sm font-semibold text-[#1A459D] hover:underline cursor-pointer"
+            className="text-sm font-semibold text-[#1A459D] hover:underline cursor-pointer"
           >
-            Submit another trip request
+            Submit another request
           </button>
         </div>
       </div>
@@ -307,7 +324,7 @@ export default function TripPlannerForm({
         {submitting ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin" />
-            <span>Sending to Colombo Desk...</span>
+            <span>Preparing Request...</span>
           </>
         ) : (
           <>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MapPin, Clock, Mail, Compass, ArrowRight, ShieldCheck } from "lucide-react";
 import { COMPANY_INFO, TOUR_PACKAGES } from "@/data/sri-lanka-data";
+import { assetPath } from "@/lib/assets";
 
 export default function Footer() {
   return (
@@ -15,7 +16,7 @@ export default function Footer() {
               aria-label="CalloTravel"
             >
               <img
-                src="/images/callotravel-logo.png"
+                src={assetPath("/images/callotravel-logo.png")}
                 alt="CalloTravel Logo"
                 className="h-10 w-auto object-contain"
               />

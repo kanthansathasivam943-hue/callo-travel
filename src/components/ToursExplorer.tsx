@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal } from "lucide-react";
 import {
   TOUR_CATEGORIES,
@@ -12,6 +13,7 @@ import TourCard from "./TourCard";
 interface ToursExplorerProps {
   initialCategory?: TourCategory;
   initialQuery?: string;
+  readUrlParams?: boolean;
   showSearch?: boolean;
   limit?: number;
 }
@@ -19,13 +21,25 @@ interface ToursExplorerProps {
 export default function ToursExplorer({
   initialCategory = "All",
   initialQuery = "",
+  readUrlParams = false,
   showSearch = true,
   limit,
 }: ToursExplorerProps) {
+  const searchParams = useSearchParams();
   const [selectedCategory, setSelectedCategory] =
     useState<TourCategory>(initialCategory);
   const [query, setQuery] = useState(initialQuery);
   const [maxDays, setMaxDays] = useState<string>("all");
+
+  useEffect(() => {
+    if (!readUrlParams) return;
+    const urlQuery = searchParams.get("q") || "";
+    const urlCategory = searchParams.get("category") || "All";
+    if (urlQuery) setQuery(urlQuery);
+    if (TOUR_CATEGORIES.includes(urlCategory as TourCategory)) {
+      setSelectedCategory(urlCategory as TourCategory);
+    }
+  }, [readUrlParams, searchParams]);
 
   const filteredTours = useMemo(() => {
     const q = query.trim().toLowerCase();

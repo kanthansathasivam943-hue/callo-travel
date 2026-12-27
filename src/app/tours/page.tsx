@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { Plane, ArrowRight } from "lucide-react";
 import ToursExplorer from "@/components/ToursExplorer";
-import { TOUR_CATEGORIES, type TourCategory } from "@/data/sri-lanka-data";
+import { assetPath } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "Sri Lanka Tour Packages",
@@ -10,27 +11,14 @@ export const metadata: Metadata = {
     "Explore curated Sri Lanka tour packages from CalloTravel — cultural circuits, hill-country blue train escapes, Yala wildlife safaris, and luxury southern coast holidays.",
 };
 
-interface ToursPageProps {
-  searchParams: Promise<{ q?: string; category?: string }>;
-}
-
-export default async function ToursPage({ searchParams }: ToursPageProps) {
-  const params = await searchParams;
-  const rawCategory = params.category || "All";
-  const initialCategory: TourCategory = TOUR_CATEGORIES.includes(
-    rawCategory as TourCategory
-  )
-    ? (rawCategory as TourCategory)
-    : "All";
-  const initialQuery = params.q || "";
-
+export default function ToursPage() {
   return (
     <div className="bg-[#F8F7F4] min-h-screen">
       {/* Page Hero */}
       <section className="bg-[#0E285E] text-white py-16 lg:py-20 relative overflow-hidden">
         <div className="absolute inset-0 opacity-20">
           <img
-            src="/images/ella-train.jpg"
+            src={assetPath("/images/ella-train.jpg")}
             alt="Sri Lanka highland railway"
             className="w-full h-full object-cover"
           />
@@ -53,11 +41,15 @@ export default async function ToursPage({ searchParams }: ToursPageProps) {
 
       {/* Filterable Catalog */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <ToursExplorer
-          initialCategory={initialCategory}
-          initialQuery={initialQuery}
-          showSearch={true}
-        />
+        <Suspense
+          fallback={
+            <div className="py-12 text-center text-sm text-slate-500">
+              Loading Sri Lanka tour packages...
+            </div>
+          }
+        >
+          <ToursExplorer readUrlParams={true} showSearch={true} />
+        </Suspense>
 
         {/* Custom Banner */}
         <div className="mt-16 rounded-3xl bg-white border border-slate-200 p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">

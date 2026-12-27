@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Calendar, Clock, MapPin, ArrowRight, CheckCircle2 } from "lucide-react";
 import { DESTINATIONS } from "@/data/sri-lanka-data";
 import SeasonGuide from "@/components/SeasonGuide";
+import { assetPath } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "Sri Lanka Destinations Guide",
@@ -17,7 +18,7 @@ export default function DestinationsPage() {
       <section className="bg-[#0E285E] text-white py-16 lg:py-20 relative overflow-hidden">
         <div className="absolute inset-0 opacity-25">
           <img
-            src="/images/galle-coast.jpg"
+            src={assetPath("/images/galle-coast.jpg")}
             alt="Galle Fort and southern Sri Lanka coastline"
             className="w-full h-full object-cover"
           />
@@ -54,7 +55,7 @@ export default function DestinationsPage() {
                 }`}
               >
                 <img
-                  src={dest.image}
+                  src={assetPath(dest.image)}
                   alt={dest.name}
                   className="w-full h-full object-cover"
                 />

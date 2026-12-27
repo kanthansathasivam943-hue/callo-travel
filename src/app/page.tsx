@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import {
   ArrowRight,
   Plane,
@@ -19,6 +20,7 @@ import {
 import HeroSearchBar from "@/components/HeroSearchBar";
 import ToursExplorer from "@/components/ToursExplorer";
 import SeasonGuide from "@/components/SeasonGuide";
+import { assetPath } from "@/lib/assets";
 
 const TRUST_PILLARS = [
   {
@@ -56,7 +58,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-[#091B42]">
         <div className="absolute inset-0">
           <img
-            src="/images/hero-sigiriya.jpg"
+            src={assetPath("/images/hero-sigiriya.jpg")}
             alt="Golden sunrise over Sigiriya Lion Rock in Sri Lanka"
             className="w-full h-full object-cover object-center opacity-70"
           />
@@ -176,7 +178,9 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <ToursExplorer showSearch={false} />
+          <Suspense fallback={null}>
+            <ToursExplorer showSearch={false} />
+          </Suspense>
         </div>
       </section>
 
@@ -219,7 +223,7 @@ export default function HomePage() {
                   }`}
                 >
                   <img
-                    src={dest.image}
+                    src={assetPath(dest.image)}
                     alt={dest.name}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -275,7 +279,7 @@ export default function HomePage() {
               >
                 <div className="aspect-[4/3] overflow-hidden">
                   <img
-                    src={exp.image}
+                    src={assetPath(exp.image)}
                     alt={exp.title}
                     className="w-full h-full object-cover"
                   />

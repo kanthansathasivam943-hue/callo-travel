@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Clock, MapPin, ArrowRight, Sparkles } from "lucide-react";
 import type { TourPackage } from "@/data/sri-lanka-data";
+import { assetPath } from "@/lib/assets";
 
 interface TourCardProps {
   tour: TourPackage;
@@ -15,7 +16,7 @@ export default function TourCard({ tour }: TourCardProps) {
         className="relative aspect-[16/10] overflow-hidden bg-slate-100 block"
       >
         <img
-          src={tour.image}
+          src={assetPath(tour.image)}
           alt={tour.title}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />

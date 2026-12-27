@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X, MapPin, ArrowUpRight } from "lucide-react";
+import { assetPath } from "@/lib/assets";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -49,7 +50,7 @@ export default function Navbar() {
           aria-label="CalloTravel Home"
         >
           <img
-            src="/images/callotravel-logo.png"
+            src={assetPath("/images/callotravel-logo.png")}
             alt="CalloTravel Logo"
             className="h-11 sm:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
           />

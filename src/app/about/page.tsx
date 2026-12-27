@@ -9,6 +9,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { COMPANY_INFO } from "@/data/sri-lanka-data";
+import { assetPath } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "About CalloTravel",
@@ -50,7 +51,7 @@ export default function AboutPage() {
       <section className="bg-[#0E285E] text-white py-16 lg:py-20 relative overflow-hidden">
         <div className="absolute inset-0 opacity-20">
           <img
-            src="/images/tea-plantation.jpg"
+            src={assetPath("/images/tea-plantation.jpg")}
             alt="Sri Lanka emerald tea hills"
             className="w-full h-full object-cover"
           />
@@ -112,12 +113,12 @@ export default function AboutPage() {
 
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
             <img
-              src="/images/kandy-temple.jpg"
+              src={assetPath("/images/kandy-temple.jpg")}
               alt="Kandy Lake and Temple of the Tooth"
               className="rounded-2xl w-full h-64 object-cover shadow-md"
             />
             <img
-              src="/images/mirissa-beach.jpg"
+              src={assetPath("/images/mirissa-beach.jpg")}
               alt="Mirissa Coconut Tree Hill"
               className="rounded-2xl w-full h-64 object-cover shadow-md mt-8"
             />

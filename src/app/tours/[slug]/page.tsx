@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { TOUR_PACKAGES } from "@/data/sri-lanka-data";
 import TripPlannerForm from "@/components/TripPlannerForm";
+import { assetPath } from "@/lib/assets";
 
 interface TourDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -44,7 +45,7 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
       <section className="relative bg-[#091B42] text-white">
         <div className="absolute inset-0">
           <img
-            src={tour.image}
+            src={assetPath(tour.image)}
             alt={tour.title}
             className="w-full h-full object-cover opacity-55"
           />
