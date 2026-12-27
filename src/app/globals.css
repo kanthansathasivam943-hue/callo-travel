@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-blue: #1A459D;
+  --color-brand-blue-dark: #0E285E;
+  --color-brand-blue-deeper: #091B42;
+  --color-brand-blue-soft: #EDF2FC;
+  --color-brand-red: #DE1F30;
+  --color-brand-red-hover: #BC1625;
+  --color-brand-red-soft: #FEF1F2;
+  --color-surface-warm: #F8F7F4;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, Cambria, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+/* Subtle aviation route dashed line accent */
+.flight-dash {
+  background-image: linear-gradient(
+    to right,
+    rgba(222, 31, 48, 0.45) 50%,
+    transparent 50%
+  );
+  background-size: 10px 2px;
+  background-repeat: repeat-x;
+}
